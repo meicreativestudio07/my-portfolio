@@ -10,7 +10,11 @@ import {
 import { MonitorGallery } from "@/features/monitor/components/monitor-gallery";
 import { getVoices } from "@/features/voice/api/get-voices";
 import { VoiceSection } from "@/features/voice/components/voice-section";
-import { APPLY_CLICK_EVENT, DM_CLICK_EVENT } from "@/lib/analytics";
+import {
+  APPLY_CLICK_EVENT,
+  DM_CLICK_EVENT,
+  LINE_CLICK_EVENT,
+} from "@/lib/analytics";
 import { DEFAULT_SITE_TITLE } from "@/lib/site-metadata";
 
 // The copy on this page is edited here directly, like the About page.
@@ -51,9 +55,14 @@ const conditions = [
 // direct message to the account in the Instagram app.
 const MONITOR_DM_URL = "https://ig.me/m/meimei.creativestudio";
 
-// The two ways in: the form to apply, and a DM for anyone not ready to.
-// Shown under the price and again at the end, so nobody has to scroll to the
-// bottom to apply. `position` tells the two places apart in GA4.
+// LINE for people who would rather ask in a chat they already use. lin.ee
+// opens the official account's friend-add page.
+const MONITOR_LINE_URL = "https://lin.ee/qwsiPda";
+
+// The three ways in: the form to apply, and a DM or LINE for anyone not
+// ready to. Shown under the price and again at the end, so nobody has to
+// scroll to the bottom to apply. `position` tells the two places apart in
+// GA4.
 const MonitorActions = ({ position }: Readonly<{ position: string }>) => (
   <div className="monitor__actions">
     <a
@@ -75,6 +84,16 @@ const MonitorActions = ({ position }: Readonly<{ position: string }>) => (
       target="_blank"
     >
       まずはInstagramのDMで相談する
+    </a>
+    <a
+      className="monitor__secondary-action"
+      data-track={LINE_CLICK_EVENT}
+      data-track-position={position}
+      href={MONITOR_LINE_URL}
+      rel="noreferrer"
+      target="_blank"
+    >
+      まずはLINEで相談する
     </a>
   </div>
 );

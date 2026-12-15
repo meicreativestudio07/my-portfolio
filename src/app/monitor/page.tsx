@@ -21,7 +21,7 @@ import { DEFAULT_SITE_TITLE } from "@/lib/site-metadata";
 
 const title = "Wedding Monitor";
 const description =
-  "前撮りモニター 毎月3組限定。通常50,000円のところ35,000円（税込）で、滋賀・京都・大阪の前撮りを撮影します。";
+  "春の前撮りモニター 2027年3月〜5月・各月3組限定。通常50,000円のところ35,000円（税込）で、滋賀・京都・大阪の前撮りを撮影します。";
 
 // Google Form for pre-wedding monitor sign-ups (the public answer link, not
 // the editor link).
@@ -136,7 +136,7 @@ const MonitorPage = async () => {
           {title}
         </h1>
         <p className="monitor__kicker" data-reveal="text">
-          前撮りモニター 毎月3組限定・
+          春の前撮りモニター 2027年3月〜5月・各月3組限定・
           <span className="monitor__kicker-price">35,000円（税込）</span>
         </p>
       </div>
@@ -174,6 +174,10 @@ const MonitorPage = async () => {
               <span className="monitor__price-offer">
                 35,000円<small>（税込）</small>
               </span>
+            </p>
+            <p>
+              {"2027年3月〜5月の撮影限定。"}
+              {"早めのご予約がお得です。"}
             </p>
             <p>
               {"ひとりで撮影から編集まで行うため、"}

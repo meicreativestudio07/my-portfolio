@@ -10,11 +10,7 @@ import {
 import { MonitorGallery } from "@/features/monitor/components/monitor-gallery";
 import { getVoices } from "@/features/voice/api/get-voices";
 import { VoiceSection } from "@/features/voice/components/voice-section";
-import {
-  APPLY_CLICK_EVENT,
-  DM_CLICK_EVENT,
-  LINE_CLICK_EVENT,
-} from "@/lib/analytics";
+import { APPLY_CLICK_EVENT, LINE_CLICK_EVENT } from "@/lib/analytics";
 import { DEFAULT_SITE_TITLE } from "@/lib/site-metadata";
 
 // The copy on this page is edited here directly, like the About page.
@@ -51,49 +47,36 @@ const conditions = [
   "アンケート内容を「お客様の声」としてHPに掲載させていただけること",
 ] as const;
 
-// Instagram DM for people who want to ask before applying. ig.me opens a
-// direct message to the account in the Instagram app.
-const MONITOR_DM_URL = "https://ig.me/m/meimei.creativestudio";
-
-// LINE for people who would rather ask in a chat they already use. lin.ee
-// opens the official account's friend-add page.
+// LINE is the main way in: adding the official account and sending one
+// message starts the consultation in the same chat, so nobody applies on
+// one channel and then has to reply on another. lin.ee opens the official
+// account's friend-add page.
 const MONITOR_LINE_URL = "https://lin.ee/qwsiPda";
 
-// The three ways in: the form to apply, and a DM or LINE for anyone not
-// ready to. Shown under the price and again at the end, so nobody has to
-// scroll to the bottom to apply. `position` tells the two places apart in
-// GA4.
+// LINE first, with the form kept small for anyone who cannot use LINE.
+// Shown under the price and again at the end, so nobody has to scroll to
+// the bottom to apply. `position` tells the two places apart in GA4.
 const MonitorActions = ({ position }: Readonly<{ position: string }>) => (
   <div className="monitor__actions">
     <a
       className="monitor__action"
-      data-track={APPLY_CLICK_EVENT}
-      data-track-position={position}
-      href={MONITOR_FORM_URL}
-      rel="noreferrer"
-      target="_blank"
-    >
-      応募フォームを開く
-    </a>
-    <a
-      className="monitor__secondary-action"
-      data-track={DM_CLICK_EVENT}
-      data-track-position={position}
-      href={MONITOR_DM_URL}
-      rel="noreferrer"
-      target="_blank"
-    >
-      まずはInstagramのDMで相談する
-    </a>
-    <a
-      className="monitor__secondary-action"
       data-track={LINE_CLICK_EVENT}
       data-track-position={position}
       href={MONITOR_LINE_URL}
       rel="noreferrer"
       target="_blank"
     >
-      まずはLINEで相談する
+      公式LINEで申し込む
+    </a>
+    <a
+      className="monitor__secondary-action"
+      data-track={APPLY_CLICK_EVENT}
+      data-track-position={position}
+      href={MONITOR_FORM_URL}
+      rel="noreferrer"
+      target="_blank"
+    >
+      LINEが難しい方はフォームから申し込む
     </a>
   </div>
 );
@@ -231,7 +214,20 @@ const MonitorPage = async () => {
             data-reveal="text"
           >
             <h2 id="monitor-apply">応募方法</h2>
-            <p>下の応募フォームからお申し込みください。</p>
+            <p>公式LINEからお申し込みください。</p>
+            <ul className="monitor__list">
+              <li>① 下のボタンから友だち追加</li>
+              <li>②「モニター希望」とメッセージを送る</li>
+            </ul>
+            <p>
+              そのままLINEで、時期や場所のご相談を始められます。未定のままでも大丈夫です。
+            </p>
+            <p>
+              ※ご連絡後7日間お返事がない場合は、枠を次の方へお譲りします。
+            </p>
+            <p>
+              LINEが難しい方は、こちらのフォームからもお申し込みいただけます。
+            </p>
             <MonitorActions position="bottom" />
           </section>
 

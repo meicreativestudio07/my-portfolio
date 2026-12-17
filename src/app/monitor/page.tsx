@@ -214,7 +214,7 @@ const MonitorPage = async () => {
             data-reveal="text"
           >
             <h2 id="monitor-apply">応募方法</h2>
-            <p>公式LINEからお申し込みください。</p>
+            <p>お申し込みは公式LINEからお願いします。</p>
             <ul className="monitor__list">
               <li>① 下のボタンから友だち追加</li>
               <li>②「モニター希望」とメッセージを送る</li>

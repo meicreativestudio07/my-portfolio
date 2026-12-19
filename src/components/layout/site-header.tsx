@@ -16,7 +16,7 @@ const navItems = [
   { href: "/wedding", label: "Wedding", external: false },
   { href: "/about", label: "About", external: false },
   {
-    href: "https://www.instagram.com/meimei.creativestudio/",
+    href: "https://www.instagram.com/etre_wedding/",
     label: "Instagram",
     external: true,
   },

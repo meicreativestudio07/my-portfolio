@@ -1509,6 +1509,21 @@ html[data-detail-transition="true"] .site-header-frame {
   letter-spacing: var(--letter-spacing-information);
 }
 
+.contact__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--layout-touch-target);
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-7);
+  border: 1px solid var(--color-text);
+  font-size: var(--font-size-information-name);
+  line-height: var(--line-height-nav);
+  transition:
+    color var(--motion-duration-fast) linear,
+    border-color var(--motion-duration-fast) linear;
+}
+
 .contact__form {
   display: grid;
   max-width: var(--layout-detail-width);
@@ -1614,6 +1629,11 @@ html[data-detail-transition="true"] .site-header-frame {
 
   .contact__title {
     grid-column: 1 / -1;
+  }
+
+  .contact__action {
+    grid-column: 1 / span 7;
+    justify-self: start;
   }
 
   .contact__lede {
@@ -1893,6 +1913,7 @@ html[data-detail-transition="true"] .site-header-frame {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .contact__action:hover,
   .monitor__action:hover {
     border-color: var(--color-text-muted);
     color: var(--color-text-muted);

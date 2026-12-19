@@ -1631,6 +1631,11 @@ html[data-detail-transition="true"] .site-header-frame {
     grid-column: 1 / -1;
   }
 
+  .contact__action {
+    grid-column: 1 / span 7;
+    justify-self: start;
+  }
+
   .contact__lede {
     grid-column: 1 / span 7;
     max-width: none;

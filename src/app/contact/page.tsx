@@ -42,6 +42,7 @@ const ContactPage = () => (
       </p>
       <a
         className="contact__action"
+        data-reveal="text"
         href={LINE_URL}
         target="_blank"
         rel="noopener noreferrer"

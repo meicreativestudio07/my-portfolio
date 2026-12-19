@@ -40,11 +40,14 @@ const ContactPage = () => (
         <br className="pc-only" />
         メールフォームからも承ります。ご入力いただいたメールアドレス宛にご返信いたします。
       </p>
-      <p className="contact__lede" data-reveal="text">
-        <a href={LINE_URL} target="_blank" rel="noopener noreferrer">
-          公式LINEで相談する
-        </a>
-      </p>
+      <a
+        className="contact__action"
+        href={LINE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        公式LINEで相談する
+      </a>
     </div>
 
     <ContactForm />

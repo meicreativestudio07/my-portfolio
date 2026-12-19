@@ -247,7 +247,7 @@ const MonitorPage = async () => {
               <h2 id="monitor-photographer">撮影するのはわたしです</h2>
               <p className="monitor__name">髙橋 萌衣 / Takahashi Mei</p>
               <p>
-                {"滋賀を拠点に、写真と映像を撮っています。"}
+                {"滋賀を拠点に、写真を撮っています。"}
                 {"撮影に慣れていなくても、しっかりサポートします。"}
                 {"おふたりのペースで、楽しくお話ししながら撮影します。"}
               </p>

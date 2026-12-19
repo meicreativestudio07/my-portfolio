@@ -4,6 +4,8 @@ import { PageReady } from "@/components/layout/page-ready";
 import { ContactForm } from "@/features/contact/components/contact-form";
 import { DEFAULT_SITE_TITLE } from "@/lib/site-metadata";
 
+const LINE_URL = "https://lin.ee/qwsiPda";
+
 const title = "Contact";
 const description =
   "撮影のご相談・お見積もりなど、お気軽にお問い合わせください。";
@@ -34,7 +36,14 @@ const ContactPage = () => (
       <p className="contact__lede" data-reveal="text">
         撮影のご相談・お見積もりなど、お気軽にお問い合わせください。
         <br className="pc-only" />
-        内容を確認のうえ、ご入力いただいたメールアドレス宛にご返信いたします。
+        ご相談・お申し込みは、公式LINEが一番スムーズです。
+        <br className="pc-only" />
+        メールフォームからも承ります。ご入力いただいたメールアドレス宛にご返信いたします。
+      </p>
+      <p className="contact__lede" data-reveal="text">
+        <a href={LINE_URL} target="_blank" rel="noopener noreferrer">
+          公式LINEで相談する
+        </a>
       </p>
     </div>
 
